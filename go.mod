@@ -202,6 +202,6 @@ require (
 )
 
 replace (
-	github.com/sagernet/quic-go => ../sagernet-quic-go
-	github.com/sagernet/sing-quic => ../sing-quic
+	github.com/sagernet/quic-go => github.com/braid-quic/quic-go v0.65.1-0.20261204074127-569d625cf785
+	github.com/sagernet/sing-quic => github.com/braid-quic/sing-quic v0.7.2-0.20261204075203-58ed88704804
 )
