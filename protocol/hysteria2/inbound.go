@@ -205,6 +205,8 @@ func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLo
 		Handler:               inbound,
 		MasqueradeHandler:     masqueradeHandler,
 		BBRProfile:            options.BBRProfile,
+		CongestionType:        options.Congestion,
+		EnableFEC:             options.FEC,
 		RealmOptions:          realmOptions,
 	})
 	if err != nil {

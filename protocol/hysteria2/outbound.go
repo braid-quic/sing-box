@@ -158,9 +158,11 @@ func NewOutbound(ctx context.Context, router adapter.Router, logger log.ContextL
 			InitialPacketSize:       options.InitialPacketSize,
 			DisablePathMTUDiscovery: options.DisablePathMTUDiscovery,
 		},
-		UDPDisabled:  !common.Contains(networkList, N.NetworkUDP),
-		BBRProfile:   options.BBRProfile,
-		ChromeParrot: !options.DisableChromeParrot,
+		UDPDisabled:    !common.Contains(networkList, N.NetworkUDP),
+		BBRProfile:     options.BBRProfile,
+		CongestionType: options.Congestion,
+		EnableFEC:      options.FEC,
+		ChromeParrot:   !options.DisableChromeParrot,
 		RealmOptions: realmOptions,
 	})
 	if err != nil {
