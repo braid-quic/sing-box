@@ -35,6 +35,7 @@ icon: material/alert-decagram
     }
   ],
   "ignore_client_bandwidth": false,
+  "strict_sni": false,
   "tls": {},
 
   ... // QUIC Fields
@@ -123,6 +124,14 @@ Commands clients to use the BBR CC instead of Hysteria CC.
 *When `up_mbps` and `down_mbps` are set*:
 
 Deny clients to use the BBR CC.
+
+#### strict_sni
+
+Require the client's TLS server name (SNI) to match `tls.server_name` on this Hysteria2 inbound.
+The comparison is case-insensitive and accepts one DNS name. Missing or mismatched SNI is rejected during the TLS handshake.
+Use an ASCII DNS name (Punycode for internationalized names). IP addresses and wildcards are not supported.
+
+Disabled by default. This check does not replace certificate verification or user authentication.
 
 #### tls
 

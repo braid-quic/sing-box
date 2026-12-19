@@ -35,6 +35,7 @@ icon: material/alert-decagram
     }
   ],
   "ignore_client_bandwidth": false,
+  "strict_sni": false,
   "tls": {},
 
   ... // QUIC 字段
@@ -120,6 +121,14 @@ Hysteria 用户
 *当 `up_mbps` 和 `down_mbps` 已设定时*:
 
 禁止客户端使用 BBR 拥塞控制算法。
+
+#### strict_sni
+
+要求此 Hysteria2 入站的客户端在 TLS 握手中提供与 `tls.server_name` 匹配的 SNI。
+仅匹配一个域名，忽略大小写。缺少 SNI 或域名不匹配时拒绝握手。
+请使用 ASCII 域名（国际化域名使用 Punycode）。不支持 IP 地址或通配符。
+
+默认关闭。此检查不能替代证书验证或用户认证。
 
 #### tls
 

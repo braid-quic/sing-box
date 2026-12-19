@@ -53,6 +53,15 @@ func NewInbound(ctx context.Context, router adapter.Router, logger log.ContextLo
 	if err != nil {
 		return nil, err
 	}
+	if options.StrictSNI {
+		config, err := tlsConfig.STDConfig()
+		if err != nil {
+			return nil, E.Cause(err, "strict_sni")
+		}
+		if err := enforceServerName(config, options.TLS.ServerName); err != nil {
+			return nil, err
+		}
+	}
 	var salamanderPassword string
 	var geckoPassword string
 	var geckoMinPacketSize, geckoMaxPacketSize int
